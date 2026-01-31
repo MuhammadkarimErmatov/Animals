@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en" class="bg-neutral-primary">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Animals</title>
+  <link href="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.css" rel="stylesheet" />
+  <link href="./css/output.css" rel="stylesheet">
+</head>
+
+<body>
+  <!-- Header -->
+  <header>
+    <nav class="bg-neutral-primary fixed w-full z-20 top-0 start-0 border-b border-default">
+      <div class="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4">
+        <div class="flex gap-4 md:order-2 space-x-3 md:space-x-0 rtl:space-x-reverse">
+          <button id="theme-toggle" type="button" class="text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 focus:outline-none focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 rounded-lg text-sm p-2.5">
+    <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
+    <svg id="theme-toggle-light-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path></svg>
+</button>
+
+          <a href="./login.html"
+            class="inline-flex items-center text-white bg-brand box-border border border-transparent hover:bg-brand-strong focus:ring-4 focus:ring-brand-medium shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none">
+            Login
+          </a>
+         
+          
+          <button data-collapse-toggle="navbar-sticky" type="button"
+            class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-body rounded-base md:hidden hover:bg-neutral-secondary-soft hover:text-heading focus:outline-none focus:ring-2 focus:ring-neutral-tertiary"
+            aria-controls="navbar-sticky" aria-expanded="false">
+            <span class="sr-only">Open main menu</span>
+            <svg class="w-6 h-6" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+              fill="none" viewBox="0 0 24 24">
+              <path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M5 7h14M5 12h14M5 17h14" />
+            </svg>
+          </button>
+        </div>
+        <div class="items-center justify-between hidden w-full md:flex md:w-auto md:order-1" id="navbar-sticky">
+          <!-- Modal toggle -->
+          <button data-modal-target="crud-modal" data-modal-toggle="crud-modal" onclick="if(!(localStorage.getItem('token')))window.location.href='/login.html'"
+            class="flex justify-end bg-brand text-white box-border border border-transparent hover:bg-brand-strong focus:ring-4 focus:ring-brand-medium shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none"
+            type="button">
+            +Add
+          </button>
+          <!-- Main modal -->
+        </div>
+      </div>
+    </nav>
+
+  </header>
+
+  <div id="crud-modal" tabindex="-1" aria-hidden="true"
+            class="hidden overflow-y-auto overflow-x-hidden fixed top-0 right-0 left-0 z-50 justify-center items-center w-full md:inset-0 h-[calc(100%-1rem)] max-h-full z-[999999999999999999999999]">
+            <div class="relative p-4 w-full max-w-md max-h-full">
+              <!-- Modal content -->
+              <div class="relative bg-neutral-primary-soft border border-default rounded-base shadow-sm p-4 md:p-6">
+                <!-- Modal header -->
+                <div class="flex items-center justify-between border-b border-default pb-4 md:pb-5">
+                  <h3 class="text-lg font-medium text-heading">
+                    Create new product
+                  </h3>
+                  <button type="button"
+                    class="text-body bg-transparent hover:bg-neutral-tertiary hover:text-heading rounded-base text-sm w-9 h-9 ms-auto inline-flex justify-center items-center"
+                    data-modal-hide="crud-modal">
+                    <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                      fill="none" viewBox="0 0 24 24">
+                      <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M6 18 17.94 6M18 18 6.06 6" />
+                    </svg>
+                    <span class="sr-only">Close modal</span>
+                  </button>
+                </div>
+                <!-- Modal body -->
+                <form id="addForm">
+                  <div class="grid gap-4 grid-cols-2 py-4 md:py-6">
+                    <div class="col-span-2">
+                      <label for="name" class="block mb-2.5 text-sm font-medium text-heading">Name</label>
+                      <input type="text" name="name" id="name"
+                        class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body"
+                        placeholder="Type product name" required="name kiriting">
+                    </div>
+                    <div class="col-span-2 sm:col-span-1">
+                      <label for="category" class="block mb-2.5 text-sm font-medium text-heading">Category</label>
+                      <select id="category" name="category"
+                        class="block w-full px-3 py-2.5 bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand px-3 py-2.5 shadow-xs placeholder:text-body">
+                        <option value="Mammal">Mammal</option>
+                        <option value="Bird">Bird</option>
+                        <option value="Reptile">Reptile</option>
+                        <option value="Fish">Fish</option>
+                      </select>
+                    </div>
+                    <div class="col-span-2 sm:col-span-1">
+                      <label for="speed" class="block mb-2.5 text-sm font-medium text-heading">Speed</label>
+                      <input type="text" name="speed" id="speed"
+                        class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body"
+                        placeholder="speed" required="speed kiriting">
+                    </div>
+                    <div class="col-span-2 sm:col-span-1">
+                      <label for="soundText" class="block mb-2.5 text-sm font-medium text-heading">Sound</label>
+                      <input type="text" name="soundText" id="soundText"
+                        class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body"
+                        placeholder="sound" required="sound kiriting">
+                    </div>
+                    <div class="col-span-2 sm:col-span-1">
+                      <label for="year" class="block mb-2.5 text-sm font-medium text-heading">Year</label>
+                      <input type="text" name="year" id="year"
+                        class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body"
+                        placeholder="year" required="year kiriting">
+                    </div>
+                    <div class="col-span-2 sm:col-span-1">
+                      <label for="weight" class="block mb-2.5 text-sm font-medium text-heading">Weight</label>
+                      <input type="text" name="weight" id="weight"
+                        class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body"
+                        placeholder="weight" required="weight kiriting">
+                    </div>
+                    <div class="col-span-2 sm:col-span-1">
+                      <label for="color" class="block mb-2.5 text-sm font-medium text-heading">Color</label>
+                      <input type="text" name="color" id="color"
+                        class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body"
+                        placeholder="Type product color" required="color kiriting">
+                    </div>
+                    <div class="col-span-2 sm:col-span-1">
+                      <label for="habitat" class="block mb-2.5 text-sm font-medium text-heading">Habitat</label>
+                      <input type="text" name="habitat" id="habitat"
+                        class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body"
+                        placeholder="Type product habitat" required="habitat kiriting">
+                    </div>
+                    <div class="col-span-2 sm:col-span-1">
+                      <label for="isWald" class="block mb-2.5 text-sm font-medium text-heading">Category</label>
+                      <select id="isWald"
+                        class="block w-full px-3 py-2.5 bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand px-3 py-2.5 shadow-xs placeholder:text-body">
+                        <option value="true">true</option>
+                        <option value="false">false</option>
+                      </select>
+                    </div>
+                    <div class="flex items-center space-x-4 border-t border-default pt-4 md:pt-6">
+                      <button type="submit"
+                        class="inline-flex items-center  text-white bg-brand hover:bg-brand-strong box-border border border-transparent focus:ring-4 focus:ring-brand-medium shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none">
+                        <svg class="w-4 h-4 me-1.5 -ms-0.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                          width="24" height="24" fill="none" viewBox="0 0 24 24">
+                          <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M5 12h14m-7 7V5" />
+                        </svg>
+                        Add new product
+                      </button>
+                      <button data-modal-hide="crud-modal" type="button"
+                        class="text-body bg-neutral-secondary-medium box-border border border-default-medium hover:bg-neutral-tertiary-medium hover:text-heading focus:ring-4 focus:ring-neutral-tertiary shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none">Cancel</button>
+                    </div>
+                </form>
+              </div>
+            </div>
+          </div>
+          </div>
+
+
+  <div id="container" class="grid grid-cols-3 pt-40 pl-30 gap-5 p-5"></div>
+  <div id="loader" class="grid grid-cols-3 pl-30 gap-5 p-5"></div>
+  <template id="templateCard">
+    <div
+      class="bg-neutral-primary-soft block max-w-sm p-6 border border-default bg-base-100 hover:border-blue-500 shadow-sm duration-0 transition-colors relative group">
+
+      <h5 class="mb-3 text-2xl font-semibold tracking-tight text-heading leading-8"></h5>
+      <p class="text-body mb-6"></p>
+
+
+      <button id="editButton" type="button"
+      class="js-edit-button text-white bg-green-500 box-border border border-transparent hover:bg-green-600 focus:ring-4 focus:ring-green-300 shadow-xs font-medium leading-5 rounded-full text-sm px-4 py-2.5 focus:outline-none">
+      <svg width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M11.8536 1.14645C11.6583 0.951184 11.3417 0.951184 11.1465 1.14645L3.71455 8.57836C3.62459 8.66832 3.55263 8.77461 3.50251 8.89155L2.04044 12.303C1.9599 12.491 2.00189 12.709 2.14646 12.8536C2.29103 12.9981 2.50905 13.0401 2.69697 12.9596L6.10847 11.4975C6.2254 11.4474 6.3317 11.3754 6.42166 11.2855L13.8536 3.85355C14.0488 3.65829 14.0488 3.34171 13.8536 3.14645L11.8536 1.14645ZM4.42166 9.28547L11.5 2.20711L12.7929 3.5L5.71455 10.5784L4.21924 11.2192L3.78081 10.7808L4.42166 9.28547Z" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"></path></svg>
+    </button>
+    <button id="deleteButton" type="button"
+    class="js-delete-button text-white bg-red-600 box-border border border-transparent hover:bg-warning-strong focus:ring-4 focus:ring-warning-medium shadow-xs font-medium leading-5 rounded-full text-sm px-4 py-2.5 focus:outline-none">
+    <svg width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5.5 1C5.22386 1 5 1.22386 5 1.5C5 1.77614 5.22386 2 5.5 2H9.5C9.77614 2 10 1.77614 10 1.5C10 1.22386 9.77614 1 9.5 1H5.5ZM3 3.5C3 3.22386 3.22386 3 3.5 3H5H10H11.5C11.7761 3 12 3.22386 12 3.5C12 3.77614 11.7761 4 11.5 4H11V12C11 12.5523 10.5523 13 10 13H5C4.44772 13 4 12.5523 4 12V4L3.5 4C3.22386 4 3 3.77614 3 3.5ZM5 4H10V12H5V4Z" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"></path></svg>
+    </button>
+
+
+    </div>
+  </template>
+  <!-- Loader -->
+  <template id="templateSkeleton">
+    <div id="skeleton" role="status" class="max-w-sm animate-pulse gap-5">
+       <div>
+            <div class="h-2.5 bg-neutral-quaternary rounded-full w-24 mb-2.5"></div>
+            <div class="w-32 h-2 bg-neutral-quaternary rounded-full"></div>
+            <br>
+            <div class="flex justify-start gap-2">
+              <div class="w-20 h-8 bg-neutral-quaternary rounded-full"></div>
+            <div class="w-20 h-8 bg-neutral-quaternary rounded-full"></div>
+            </div>
+        </div>
+      <span class="sr-only">Loading...</span>
+    </div>
+  </template>
+
+
+  <script src="./node_modules/flowbite/dist/flowbite.min.js"></script>
+  <script type="module" src="./js/app.js"></script>
+  <script type="module" src="./js/mode.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,26 @@
+const elLoginForm = document.getElementById("loginForm");
+
+elLoginForm.addEventListener("submit", (evt) => {
+    evt.preventDefault();
+    const formData = new FormData(elLoginForm); 
+    const data = {
+        username: formData.get("username"),
+        password: formData.get("password"),
+    };
+
+    fetch("https://json-api.uz/api/project/game-over/auth/login", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+        },
+        body: JSON.stringify(data),
+    })
+        .then((res) => {
+            return res.json();
+        })
+        .then((res) => {
+            localStorage.setItem("token", res.access_token);
+            location.href = "/index.html";
+        });
+});
+
